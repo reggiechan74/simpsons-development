@@ -1,0 +1,12 @@
+{
+  "name": "simpsons-development",
+  "description": "Five Simpsons-themed self-referential development loops: Bart (adversarial red team), Lisa (specification-first), Homer (incident response), Marge (quality governance), Ralph (iterative development). Phase-aware stop hooks auto-advance through protocol phases.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Reggie Chan",
+    "email": "reggie.chan@gmail.com"
+  },
+  "repository": "https://github.com/reggiechan74/simpsons-development",
+  "license": "MIT",
+  "keywords": ["simpsons", "development-loops", "adversarial-testing", "specification", "incident-response", "governance", "ralph-wiggum"]
+}

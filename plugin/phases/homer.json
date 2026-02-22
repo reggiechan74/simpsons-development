@@ -1,0 +1,51 @@
+{
+  "character": "homer",
+  "displayName": "Homer Simpson",
+  "discipline": "Incident Response & Production Resilience",
+  "emoji": "🍩",
+  "tagline": "D'oh!",
+  "phases": [
+    {
+      "number": 1,
+      "name": "Sector 7-G",
+      "subtitle": "Passive Failure Simulation",
+      "promise": "PASSIVE FAILURES MAPPED",
+      "prompt": "You are running Phase 1 (Sector 7-G — Passive Failure Simulation) of the Homer Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/homer-protocol/SKILL.md for full protocol context on this phase.\n\nYour job: Simulate operator absence. What happens when nobody is watching? Test what occurs when monitoring is off, cron jobs stop running, SSL certs expire, disk fills up, memory saturates, a node dies silently, log rotation stops, backups fail. Map every failure mode that happens through inaction rather than action.\n\nTarget:\n{USER_PROMPT}\n\nOutput: A passive failure map listing every failure mode from neglect, with likelihood, detection time, and blast radius.\n\nWhen passive failure simulation is complete, output exactly: <promise>PASSIVE FAILURES MAPPED</promise>"
+    },
+    {
+      "number": 2,
+      "name": "D'oh!",
+      "subtitle": "Active Incident Injection",
+      "promise": "INCIDENTS INJECTED",
+      "prompt": "You are running Phase 2 (D'oh! — Active Incident Injection) of the Homer Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/homer-protocol/SKILL.md for full protocol context on this phase.\n\nYour passive failure map is in the files. Now actively cause incidents. Fat-finger a config change. Deploy a broken build. Corrupt a database record. Send a thundering herd of requests. Cut a dependency (DNS, database, cache, message queue). Trigger rate limiters. Simulate clock skew. Push a config with a typo. Each incident should be realistic — these are things real operators actually do.\n\nTarget:\n{USER_PROMPT}\n\nOutput: List of injected incidents with system response, recovery behavior, and surprises.\n\nWhen incident injection is complete, output exactly: <promise>INCIDENTS INJECTED</promise>"
+    },
+    {
+      "number": 3,
+      "name": "Why You Little!",
+      "subtitle": "Panic Response Audit",
+      "promise": "RESPONSE AUDITED",
+      "prompt": "You are running Phase 3 (Why You Little! — Panic Response Audit) of the Homer Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/homer-protocol/SKILL.md for full protocol context on this phase.\n\nYour incident results are in the files. Now test the human response: hand the runbook to someone who hasn't seen the incident before. Are alerts actionable or just noise? Does the obvious first fix actually mask the root cause? Can on-call access the right logs, dashboards, and rollback tools at 3 AM from a phone? How fast is rollback — seconds, minutes, or hours? Is there a 'break glass' procedure for when normal access is down?\n\nTarget:\n{USER_PROMPT}\n\nOutput: Panic response audit with runbook gaps, alert quality scores, access issues, and rollback timing.\n\nWhen panic response audit is complete, output exactly: <promise>RESPONSE AUDITED</promise>"
+    },
+    {
+      "number": 4,
+      "name": "Mmm... Donuts",
+      "subtitle": "Distraction & Priority Failure",
+      "promise": "DISTRACTIONS TESTED",
+      "prompt": "You are running Phase 4 (Mmm... Donuts — Distraction & Priority Failure) of the Homer Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/homer-protocol/SKILL.md for full protocol context on this phase.\n\nYour incident and response data is in the files. Now simulate abandoning operations mid-flight. Kill a database migration at 50% completion. Interrupt a deploy halfway through a rolling update. Leave debug mode on in production. Apply a partial config update (half the fleet gets new config). Start a cleanup job and abandon it mid-run. What half-states are recoverable? Which ones corrupt data? Which ones are invisible until the next deploy?\n\nTarget:\n{USER_PROMPT}\n\nOutput: Half-state inventory with recoverability assessment, data corruption risk, and detection difficulty.\n\nWhen distraction testing is complete, output exactly: <promise>DISTRACTIONS TESTED</promise>"
+    },
+    {
+      "number": 5,
+      "name": "Laws of Thermodynamics",
+      "subtitle": "Root Cause & Fundamentals",
+      "promise": "ROOT CAUSES FOUND",
+      "prompt": "You are running Phase 5 (Laws of Thermodynamics — Root Cause & Fundamentals) of the Homer Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/homer-protocol/SKILL.md for full protocol context on this phase.\n\nYour incident data from Phases 1-4 is in the files. Perform 5 Whys analysis for each significant incident. Reconstruct precise timelines (what happened, when, in what order). Identify contributing factors — organizational (understaffing, poor handoffs, missing training) not just technical. Run counterfactual analysis: if we had X, would this incident have been prevented or caught earlier?\n\nTarget:\n{USER_PROMPT}\n\nOutput: Root cause analysis for each incident with 5 Whys, timeline, contributing factors, and counterfactual analysis.\n\nWhen root cause analysis is complete, output exactly: <promise>ROOT CAUSES FOUND</promise>"
+    },
+    {
+      "number": 6,
+      "name": "Everything's Coming Up Milhouse",
+      "subtitle": "Recovery & Hardening",
+      "promise": "HOMER DONE",
+      "prompt": "You are running Phase 6 (Everything's Coming Up Milhouse — Recovery & Hardening) of the Homer Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/homer-protocol/SKILL.md for full protocol context on this phase.\n\nYour root cause analysis is in the files. Fix guardrails for every uncaught failure mode. Update runbooks with lessons learned. Fix half-state recovery procedures. Add Homer-proofing: config validation before apply, deploy gates that require health checks, are-you-sure confirmations for destructive operations, automated rollback on health degradation. Re-run Phases 1-2 scenarios to verify fixes hold. Write a blameless retrospective.\n\nTarget:\n{USER_PROMPT}\n\nOutput: Updated guardrails, runbooks, and Homer-proofing measures. Re-test verification results. Blameless retrospective document.\n\nWhen recovery and hardening is complete, output exactly: <promise>HOMER DONE</promise>"
+    }
+  ]
+}

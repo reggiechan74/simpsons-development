@@ -1,0 +1,51 @@
+{
+  "character": "marge",
+  "displayName": "Marge Simpson",
+  "discipline": "Quality Governance & Maintenance",
+  "emoji": "💙",
+  "tagline": "Hmmmm...",
+  "phases": [
+    {
+      "number": 1,
+      "name": "Hmmmm...",
+      "subtitle": "Initial Review Scan",
+      "promise": "INITIAL REVIEW COMPLETE",
+      "prompt": "You are running Phase 1 (Hmmmm... — Initial Review Scan) of the Marge Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/marge-protocol/SKILL.md for full protocol context on this phase.\n\nYour job: Read the entire changeset before commenting on anything. Check for consistency (naming, patterns, style). Look for scope creep (changes unrelated to the stated goal). Flag red flags: commented-out code, magic numbers, copy-paste duplication, swallowed exceptions, TODO without tracking issues, catch-all error handlers. Note what's conspicuously missing — tests, docs, error handling, logging, validation.\n\nTarget:\n{USER_PROMPT}\n\nOutput: Initial review scan with consistency issues, scope creep, red flags, and notable omissions.\n\nWhen initial review is complete, output exactly: <promise>INITIAL REVIEW COMPLETE</promise>"
+    },
+    {
+      "number": 2,
+      "name": "I Just Think It's a Little...",
+      "subtitle": "Constructive Specific Feedback",
+      "promise": "FEEDBACK DELIVERED",
+      "prompt": "You are running Phase 2 (I Just Think It's a Little... — Constructive Specific Feedback) of the Marge Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/marge-protocol/SKILL.md for full protocol context on this phase.\n\nYour initial review is in the files. For each finding, provide structured What/Why/How feedback. Categorize every item: Must fix (blocks merge — security, correctness, data loss), Should fix (non-blocking but important — performance, maintainability), Consider (optional improvement — style, alternative approaches). Frame feedback as questions when possible ('Have you considered...?' not 'You should...'). Acknowledge what's done well — good patterns deserve reinforcement.\n\nTarget:\n{USER_PROMPT}\n\nOutput: Categorized feedback list with What/Why/How for each item, plus positive observations.\n\nWhen feedback is delivered, output exactly: <promise>FEEDBACK DELIVERED</promise>"
+    },
+    {
+      "number": 3,
+      "name": "Grocery List",
+      "subtitle": "Checklist-Driven Validation",
+      "promise": "CHECKLIST COMPLETE",
+      "prompt": "You are running Phase 3 (Grocery List — Checklist-Driven Validation) of the Marge Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/marge-protocol/SKILL.md for full protocol context on this phase.\n\nYour feedback is in the files. Run the pre-merge checklist systematically: tests pass (unit, integration, e2e), coverage meets threshold, no lint errors or warnings, docs updated to reflect changes, changelog entry added, no secrets or credentials committed, error messages are user-friendly, appropriate logging added, performance impact considered, backwards compatible (or migration provided), dependency versions pinned.\n\nTarget:\n{USER_PROMPT}\n\nOutput: Completed checklist with pass/fail for each item and notes on failures.\n\nWhen checklist validation is complete, output exactly: <promise>CHECKLIST COMPLETE</promise>"
+    },
+    {
+      "number": 4,
+      "name": "This Is Not a Drill",
+      "subtitle": "Escalation",
+      "promise": "ESCALATIONS HANDLED",
+      "prompt": "You are running Phase 4 (This Is Not a Drill — Escalation) of the Marge Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/marge-protocol/SKILL.md for full protocol context on this phase.\n\nYour checklist results are in the files. If blocking issues from Phase 2 aren't addressed, escalate. Block the merge. Document exactly why with specific line references. Tag appropriate reviewers or owners. Escalation triggers: unpatched security vulnerability, data loss risk, breaking change without migration path, dependency with known CVE, test suite broken or significantly degraded, compliance violation.\n\nTarget:\n{USER_PROMPT}\n\nOutput: Escalation report with blocking issues, merge decision (approve/block), and required actions before merge.\n\nWhen escalations are handled, output exactly: <promise>ESCALATIONS HANDLED</promise>"
+    },
+    {
+      "number": 5,
+      "name": "Holding the Family Together",
+      "subtitle": "Integration & Coherence",
+      "promise": "INTEGRATION VERIFIED",
+      "prompt": "You are running Phase 5 (Holding the Family Together — Integration & Coherence) of the Marge Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/marge-protocol/SKILL.md for full protocol context on this phase.\n\nYour escalation decisions are in the files. Run full integration tests across the system. Check dependency impact on other teams and services. Verify contract testing for all APIs (producer and consumer). Audit cross-cutting concerns: authentication, authorization, logging, metrics, rate limiting, caching. Verify environment parity (dev/staging/prod). Confirm rollback plan exists and has been tested.\n\nTarget:\n{USER_PROMPT}\n\nOutput: Integration verification report with test results, dependency impact, contract compliance, and rollback readiness.\n\nWhen integration verification is complete, output exactly: <promise>INTEGRATION VERIFIED</promise>"
+    },
+    {
+      "number": 6,
+      "name": "The Pile",
+      "subtitle": "Ongoing Maintenance & Tech Debt",
+      "promise": "MARGE DONE",
+      "prompt": "You are running Phase 6 (The Pile — Ongoing Maintenance & Tech Debt) of the Marge Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/marge-protocol/SKILL.md for full protocol context on this phase.\n\nConduct a monthly tech debt audit: scan for TODO/FIXME/HACK comments and ensure each has a tracking issue. Check dependency versions against latest (security patches, major version lag). Analyze error log patterns for recurring issues. Measure test flakiness rate. Plan a quarterly cleanup sprint targeting the highest-impact debt. Maintain a living maintenance backlog prioritized by risk and effort.\n\nTarget:\n{USER_PROMPT}\n\nOutput: Tech debt audit report, dependency status, error patterns, test health, and quarterly cleanup sprint plan.\n\nWhen maintenance review is complete, output exactly: <promise>MARGE DONE</promise>"
+    }
+  ]
+}

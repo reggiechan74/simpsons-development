@@ -1,0 +1,19 @@
+{
+  "name": "simpsons-development",
+  "owner": {
+    "name": "Reggie Chan",
+    "email": "reggie.chan@gmail.com"
+  },
+  "metadata": {
+    "description": "Five Simpsons-themed development loops for Claude Code with phase-aware automation",
+    "homepage": "https://github.com/reggiechan74/simpsons-development"
+  },
+  "plugins": [
+    {
+      "name": "simpsons-development",
+      "version": "1.0.0",
+      "source": "./plugin",
+      "description": "Five Simpsons-themed self-referential development loops: Bart (adversarial red team), Lisa (specification-first), Homer (incident response), Marge (quality governance), Ralph (iterative development). Phase-aware stop hooks auto-advance through protocol phases."
+    }
+  ]
+}

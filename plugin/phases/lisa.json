@@ -1,0 +1,51 @@
+{
+  "character": "lisa",
+  "displayName": "Lisa Simpson",
+  "discipline": "Specification-First Development",
+  "emoji": "🎷",
+  "tagline": "As usual, I will be the moral center of this enterprise.",
+  "phases": [
+    {
+      "number": 1,
+      "name": "Science Fair",
+      "subtitle": "Hypothesis & Formal Specification",
+      "promise": "SPEC COMPLETE",
+      "prompt": "You are running Phase 1 (Science Fair — Hypothesis & Formal Specification) of the Lisa Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/lisa-protocol/SKILL.md for full protocol context on this phase.\n\nYour job: Write a formal specification BEFORE any code exists. Define preconditions, postconditions, and invariants for every operation. Enumerate all edge cases and error states. Define typed interfaces and data contracts. Specify what the system must do, must never do, and what is explicitly out of scope. This spec becomes the source of truth — code implements it, tests verify it.\n\nTarget:\n{USER_PROMPT}\n\nOutput: A formal specification document with preconditions, postconditions, invariants, edge cases, typed interfaces, and explicit scope boundaries.\n\nWhen the specification is complete, output exactly: <promise>SPEC COMPLETE</promise>"
+    },
+    {
+      "number": 2,
+      "name": "Springfield Elementary Gazette",
+      "subtitle": "Documentation First",
+      "promise": "DOCS WRITTEN",
+      "prompt": "You are running Phase 2 (Springfield Elementary Gazette — Documentation First) of the Lisa Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/lisa-protocol/SKILL.md for full protocol context on this phase.\n\nYour spec from Phase 1 is in the files. Now write all documentation BEFORE implementation. Create README with setup, usage, and architecture overview. Write API docs with request/response examples. Create a decision log explaining why key choices were made. Define the error contract (every error code, message, and recovery action). Write usage examples that double as executable tests.\n\nTarget:\n{USER_PROMPT}\n\nOutput: README, API documentation, decision log, error contract, and executable usage examples.\n\nWhen documentation is complete, output exactly: <promise>DOCS WRITTEN</promise>"
+    },
+    {
+      "number": 3,
+      "name": "Saxophone Solo",
+      "subtitle": "Deep Focused Implementation",
+      "promise": "IMPLEMENTATION COMPLETE",
+      "prompt": "You are running Phase 3 (Saxophone Solo — Deep Focused Implementation) of the Lisa Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/lisa-protocol/SKILL.md for full protocol context on this phase.\n\nYour spec and docs are in the files. The spec is the score — your code is the performance. Write tests FIRST that encode every spec assertion, then implement to make them pass. Keep implementation minimal: satisfy the spec, nothing more. Every function should trace back to a spec requirement. If you want to add something not in the spec, update the spec first.\n\nTarget:\n{USER_PROMPT}\n\nOutput: Test suite encoding spec assertions, minimal implementation satisfying the spec, traceability matrix linking code to spec requirements.\n\nWhen implementation is complete, output exactly: <promise>IMPLEMENTATION COMPLETE</promise>"
+    },
+    {
+      "number": 4,
+      "name": "Environmental Impact Study",
+      "subtitle": "Long-Term Consequence Analysis",
+      "promise": "IMPACT STUDIED",
+      "prompt": "You are running Phase 4 (Environmental Impact Study — Long-Term Consequence Analysis) of the Lisa Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/lisa-protocol/SKILL.md for full protocol context on this phase.\n\nYour implementation is in the files. Assess long-term consequences: technical debt introduced and remediation cost. Scaling analysis at 10x and 100x current load. Dependency audit (licenses, maintenance status, security advisories). Migration path for future changes. Backwards compatibility impact. Observability (can you debug this at 3 AM with only logs and metrics?). Be brutally honest about trade-offs.\n\nTarget:\n{USER_PROMPT}\n\nOutput: Long-term impact assessment covering technical debt, scaling, dependencies, migration, compatibility, and observability.\n\nWhen impact study is complete, output exactly: <promise>IMPACT STUDIED</promise>"
+    },
+    {
+      "number": 5,
+      "name": "Debate Team",
+      "subtitle": "Defend Every Decision with Evidence",
+      "promise": "DECISIONS DEFENDED",
+      "prompt": "You are running Phase 5 (Debate Team — Defend Every Decision with Evidence) of the Lisa Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/lisa-protocol/SKILL.md for full protocol context on this phase.\n\nConduct a rigorous code review against the spec. For every design decision, answer: why this approach over alternatives? What alternatives were considered and rejected (with reasons)? Verify documentation still matches implementation — check for spec drift. Run property-based tests to find edge cases the spec missed. Challenge every assumption.\n\nTarget:\n{USER_PROMPT}\n\nOutput: Design decision defense document, spec drift analysis, property-based test results, and updated spec if drift was found.\n\nWhen all decisions are defended, output exactly: <promise>DECISIONS DEFENDED</promise>"
+    },
+    {
+      "number": 6,
+      "name": "Report Card",
+      "subtitle": "Formal Verification & Grading",
+      "promise": "LISA DONE",
+      "prompt": "You are running Phase 6 (Report Card — Formal Verification & Grading) of the Lisa Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/lisa-protocol/SKILL.md for full protocol context on this phase.\n\nRun the full test suite — 100% of spec assertions must pass. Run static analysis — zero warnings tolerated. Measure spec coverage (% of spec requirements with corresponding tests). Check documentation completeness (every public API documented, every error documented, every config option documented). Produce a quality scorecard grading each dimension. If any dimension scores below threshold, loop back to the appropriate phase.\n\nTarget:\n{USER_PROMPT}\n\nOutput: Quality scorecard with grades for test coverage, static analysis, spec coverage, doc completeness. Pass/fail verdict.\n\nWhen formal verification is complete, output exactly: <promise>LISA DONE</promise>"
+    }
+  ]
+}

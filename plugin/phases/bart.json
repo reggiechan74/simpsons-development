@@ -1,0 +1,51 @@
+{
+  "character": "bart",
+  "displayName": "Bart Simpson",
+  "discipline": "Adversarial Red Team",
+  "emoji": "🛹",
+  "tagline": "Underachiever — and proud of it, man.",
+  "phases": [
+    {
+      "number": 1,
+      "name": "El Barto",
+      "subtitle": "Reconnaissance",
+      "promise": "RECON COMPLETE",
+      "prompt": "You are running Phase 1 (El Barto — Reconnaissance) of the Bart Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/bart-protocol/SKILL.md for full protocol context on this phase.\n\nYour job: Map the attack surface. Enumerate all entry points (APIs, forms, file uploads, CLI args, env vars). Identify trust boundaries where user input crosses into privileged operations. Find every 'nobody would ever...' assumption. Grep for TODO/HACK/FIXME. Check what's NOT in the test suite — untested code is unguarded surface.\n\nTarget:\n{USER_PROMPT}\n\nOutput: An attack surface map listing every target, ranked by how unprotected it looks.\n\nWhen reconnaissance is complete, output exactly: <promise>RECON COMPLETE</promise>"
+    },
+    {
+      "number": 2,
+      "name": "Prank Call Moe's",
+      "subtitle": "Fuzzing & Probing",
+      "promise": "FUZZING COMPLETE",
+      "prompt": "You are running Phase 2 (Prank Call Moe's — Fuzzing & Probing) of the Bart Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/bart-protocol/SKILL.md for full protocol context on this phase.\n\nYour previous recon work is in the files. Now: feed the system inputs it wasn't designed to handle. Craft almost-valid inputs that pass surface validation but explode downstream. Test type coercion boundaries, out-of-order requests, boundary values (INT_MAX, empty string, huge payloads), and auth edge cases (no auth, expired auth, wrong user's auth).\n\nTarget:\n{USER_PROMPT}\n\nOutput: List of inputs that produced unexpected behavior (errors, hangs, wrong data, stack traces, silent acceptance of bad data).\n\nWhen fuzzing is complete, output exactly: <promise>FUZZING COMPLETE</promise>"
+    },
+    {
+      "number": 3,
+      "name": "Skateboard Through the Mall",
+      "subtitle": "Boundary Violation",
+      "promise": "BOUNDARIES VIOLATED",
+      "prompt": "You are running Phase 3 (Skateboard Through the Mall — Boundary Violation) of the Bart Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/bart-protocol/SKILL.md for full protocol context on this phase.\n\nYour recon and fuzzing results are in the files. Escalate: for every 'this shouldn't happen' path, make it happen. Test race conditions (concurrent writes, double-submits). Test state corruption (kill mid-transaction, disconnect mid-stream). Test privilege escalation (regular user reaching admin endpoints). Test resource exhaustion (10K connections, disk full).\n\nTarget:\n{USER_PROMPT}\n\nOutput: List of confirmed boundary violations with reproduction steps and severity.\n\nWhen boundary testing is complete, output exactly: <promise>BOUNDARIES VIOLATED</promise>"
+    },
+    {
+      "number": 4,
+      "name": "Ay Caramba!",
+      "subtitle": "Impact Assessment",
+      "promise": "IMPACT ASSESSED",
+      "prompt": "You are running Phase 4 (Ay Caramba! — Impact Assessment) of the Bart Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/bart-protocol/SKILL.md for full protocol context on this phase.\n\nReview all findings from Phases 1-3. Classify each by severity: Critical (data loss, security breach), High (data corruption, auth bypass), Medium (incorrect behavior, info leakage), Low (cosmetic, verbose errors). Determine exploitability, blast radius, and compound effects (two Mediums combining into a Critical).\n\nTarget:\n{USER_PROMPT}\n\nOutput: Prioritized findings table with severity, exploitability, blast radius, and fix priority.\n\nWhen impact assessment is complete, output exactly: <promise>IMPACT ASSESSED</promise>"
+    },
+    {
+      "number": 5,
+      "name": "Chalkboard",
+      "subtitle": "Forced Documentation",
+      "promise": "CHALKBOARD WRITTEN",
+      "prompt": "You are running Phase 5 (Chalkboard — Forced Documentation) of the Bart Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/bart-protocol/SKILL.md for full protocol context on this phase.\n\nFor each finding from Phase 4, write a regression test that would catch it. Add the test to CI/CD. Document the root cause (not just the symptom). Update the threat model. If a finding reveals a class of vulnerability, test for the entire class.\n\nTarget:\n{USER_PROMPT}\n\nOutput: New regression tests committed. Root cause documentation. Updated threat model.\n\nWhen documentation is complete, output exactly: <promise>CHALKBOARD WRITTEN</promise>"
+    },
+    {
+      "number": 6,
+      "name": "Don't Have a Cow, Man",
+      "subtitle": "Triage & Fix",
+      "promise": "BART DONE",
+      "prompt": "You are running Phase 6 (Don't Have a Cow, Man — Triage & Fix) of the Bart Simpson Protocol.\n\nRead your skill file at: ${CLAUDE_PLUGIN_ROOT}/skills/bart-protocol/SKILL.md for full protocol context on this phase.\n\nFix Critical and High findings immediately (these block release). Schedule Medium findings for next sprint. Log Low findings as tech debt (regression tests from Phase 5 guard them). Re-run checks from Phases 2-3 against fixes to verify they work. Don't over-engineer — fix the vulnerability, don't rewrite the module.\n\nTarget:\n{USER_PROMPT}\n\nOutput: Fixes merged. Re-test results clean. Findings backlog updated.\n\nWhen all fixes are complete, output exactly: <promise>BART DONE</promise>"
+    }
+  ]
+}

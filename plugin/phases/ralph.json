@@ -1,0 +1,16 @@
+{
+  "character": "ralph",
+  "displayName": "Ralph Wiggum",
+  "discipline": "Iterative Development",
+  "emoji": "🔄",
+  "tagline": "I'm learnding!",
+  "phases": [
+    {
+      "number": 1,
+      "name": "I'm Learnding",
+      "subtitle": "Naive Iteration",
+      "promise": null,
+      "prompt": "{USER_PROMPT}"
+    }
+  ]
+}
